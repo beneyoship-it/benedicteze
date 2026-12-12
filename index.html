@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Benedict Eze — Mobile-Friendly Web Design & Copywriting</title>
+  <meta name="description" content="Clean, mobile-friendly websites and clear copywriting for service businesses and growing brands." />
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --ink: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --accent: #059669;
+      --accent-dark: #047857;
+      --accent-soft: #ecfdf5;
+      --dark-bg: #0f172a;
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(248, 250, 252, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+    }
+
+    .brand {
+      font-weight: 800;
+      font-size: 1.05rem;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--accent);
+      display: inline-block;
+    }
+
+    .nav-links {
+      display: none;
+      gap: 28px;
+      font-size: 0.94rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .nav-links a:hover {
+      color: var(--ink);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-dark);
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--ink);
+      border-color: var(--border);
+    }
+
+    .btn-secondary:hover {
+      border-color: #cbd5e1;
+      background: #f1f5f9;
+    }
+
+    .btn-sm {
+      padding: 9px 15px;
+      font-size: 0.88rem;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 64px 0 56px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      border: 1px solid #a7f3d0;
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      margin-bottom: 22px;
+    }
+
+    .badge-pulse {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    .hero h1 {
+      font-size: clamp(2.1rem, 6vw, 3.45rem);
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      max-width: 780px;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 span {
+      color: var(--accent);
+    }
+
+    .hero-sub {
+      font-size: clamp(1.02rem, 2.5vw, 1.18rem);
+      color: var(--muted);
+      max-width: 630px;
+      margin-bottom: 30px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 42px;
+    }
+
+    .hero-actions .btn {
+      min-height: 48px;
+    }
+
+    .pillars {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      padding-top: 28px;
+      border-top: 1px solid var(--border);
+    }
+
+    .pillar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.93rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .check {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.78rem;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    /* Sections */
+    section {
+      padding: 56px 0;
+    }
+
+    .section-label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent-dark);
+      margin-bottom: 10px;
+    }
+
+    .section-title {
+      font-size: clamp(1.55rem, 4vw, 2.2rem);
+      letter-spacing: -0.025em;
+      line-height: 1.2;
+      margin-bottom: 12px;
+    }
+
+    .section-lead {
+      color: var(--muted);
+      max-width: 620px;
+      margin-bottom: 34px;
+      font-size: 1rem;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px;
+    }
+
+    .card-num {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--accent-dark);
+      background: var(--accent-soft);
+      padding: 4px 10px;
+      border-radius: 6px;
+      margin-bottom: 14px;
+    }
+
+    .card h3 {
+      font-size: 1.15rem;
+      margin-bottom: 10px;
+      letter-spacing: -0.015em;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    /* Problem / Fix Dark Band */
+    .dark-band {
+      background: var(--dark-bg);
+      color: #f8fafc;
+      border-radius: 20px;
+      padding: 36px 24px;
+    }
+
+    .dark-band .section-label {
+      color: #34d399;
+    }
+
+    .dark-band .section-lead {
+      color: #cbd5e1;
+      margin-bottom: 26px;
+    }
+
+    .fix-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      list-style: none;
+    }
+
+    .fix-list li {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 16px 18px;
+      border-radius: 12px;
+      font-size: 0.95rem;
+      color: #e2e8f0;
+    }
+
+    .fix-list strong {
+      color: #ffffff;
+      display: block;
+      margin-bottom: 3px;
+    }
+
+    /* Contact */
+    .contact-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 30px 22px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+    }
+
+    .direct-contact {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .email-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 6px;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--ink);
+    }
+
+    input,
+    textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font: inherit;
+      font-size: 0.95rem;
+      background: var(--bg);
+      color: var(--ink);
+    }
+
+    input:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      background: #ffffff;
+    }
+
+    textarea {
+      min-height: 105px;
+      resize: vertical;
+    }
+
+    .form-note {
+      font-size: 0.83rem;
+      color: var(--muted);
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0 40px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      justify-content: space-between;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 20px;
+      font-weight: 500;
+    }
+
+    .footer-links a:hover {
+      color: var(--ink);
+    }
+
+    @media (min-width: 768px) {
+      .nav-links {
+        display: flex;
+      }
+
+      .hero {
+        padding: 92px 0 72px;
+      }
+
+      .pillars {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .grid-3 {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .dark-band {
+        padding: 48px 44px;
+      }
+
+      .fix-list {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .contact-box {
+        padding: 42px;
+        grid-template-columns: 1fr 1.1fr;
+        align-items: start;
+      }
+
+      .footer-inner {
+        flex-direction: row;
+        align-items: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav">
+      <a href="#" class="brand">
+        <span class="brand-dot"></span>
+        Benedict Eze
+      </a>
+      <nav class="nav-links">
+        <a href="#services">Services</a>
+        <a href="#process">Process</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <a href="#contact" class="btn btn-primary btn-sm">Free Site Check</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="badge">
+          <span class="badge-pulse"></span>
+          Available for remote freelance projects
+        </div>
+        <h1>Websites that actually <span>work on mobile</span>—and bring in inquiries.</h1>
+        <p class="hero-sub">
+          I design clean, fast-loading websites and write clear, straightforward copy for service businesses and growing brands. No agency bloat—just a site your customers can read and act on.
+        </p>
+        <div class="hero-actions">
+          <a href="#contact" class="btn btn-primary">Request a Free Site Check</a>
+          <a href="#services" class="btn btn-secondary">See What I Build</a>
+        </div>
+        <div class="pillars">
+          <div class="pillar"><span class="check">✓</span> Built mobile-first for phone visitors</div>
+          <div class="pillar"><span class="check">✓</span> Layout design + website copy included</div>
+          <div class="pillar"><span class="check">✓</span> Direct 1-on-1 remote collaboration</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="container">
+        <p class="section-label">Services</p>
+        <h2 class="section-title">Practical web design built around real customers</h2>
+        <p class="section-lead">
+          Most local and service businesses don't need a complicated 20-page site. They need a sharp, trustworthy page that loads fast on a phone and makes it effortless to call or message.
+        </p>
+        <div class="grid-3">
+          <div class="card">
+            <span class="card-num">01</span>
+            <h3>Mobile Website Redesign</h3>
+            <p>Turn outdated, cramped, or hard-to-read business websites into clean, responsive layouts that look sharp on every screen size.</p>
+          </div>
+          <div class="card">
+            <span class="card-num">02</span>
+            <h3>1-to-3 Page Business Sites</h3>
+            <p>Focused websites built from scratch for contractors, trades, and service brands ready to move beyond social media links.</p>
+          </div>
+          <div class="card">
+            <span class="card-num">03</span>
+            <h3>Clear Website Copywriting</h3>
+            <p>Direct headlines, service breakdowns, and clear calls-to-action written for you—so you never get stuck filling blank pages yourself.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="dark-band">
+          <p class="section-label">What Usually Breaks First</p>
+          <h2 class="section-title">Small fixes that stop visitors from bouncing</h2>
+          <p class="section-lead">
+            When someone searches for a service on their phone, they decide in seconds whether to call you or hit the back button. Every site I build focuses on four essentials:
+          </p>
+          <ul class="fix-list">
+            <li>
+              <strong>Clear above-the-fold message</strong>
+              Visitors see what you do, who you serve, and how to contact you without scrolling three times.
+            </li>
+            <li>
+              <strong>Clean phone readability</strong>
+              No tiny pinched text, broken menus, or overlapping buttons on mobile screens.
+            </li>
+            <li>
+              <strong>One-tap inquiry paths</strong>
+              Direct click-to-call, email, or quick inquiry buttons placed right where people look for them.
+            </li>
+            <li>
+              <strong>Fast, lightweight build</strong>
+              Hand-crafted HTML, CSS, and JavaScript without sluggish, bloated themes slowing your page down.
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="process">
+      <div class="container">
+        <p class="section-label">How It Works</p>
+        <h2 class="section-title">Simple 3-step remote delivery</h2>
+        <p class="section-lead">
+          Straightforward communication from first message to live launch—no drawn-out meetings or confusing tech jargon.
+        </p>
+        <div class="grid-3">
+          <div class="card">
+            <span class="card-num">Step 1</span>
+            <h3>Quick Audit & Direction</h3>
+            <p>Send your current website (or tell me what your business does). I'll point out what needs fixing and map out a clear page plan.</p>
+          </div>
+          <div class="card">
+            <span class="card-num">Step 2</span>
+            <h3>Copy, Design & Build</h3>
+            <p>I write the page copy and build your responsive site so you can test a live preview directly on your own phone.</p>
+          </div>
+          <div class="card">
+            <span class="card-num">Step 3</span>
+            <h3>Refine & Launch</h3>
+            <p>We tighten up any final wording or details, connect your contact links, and launch your clean new site.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <div class="contact-box">
+          <div class="direct-contact">
+            <p class="section-label">Get In Touch</p>
+            <h2 class="section-title">Want an honest pair of eyes on your site?</h2>
+            <p class="section-lead" style="margin-bottom: 6px;">
+              Send your current website link—or tell me a bit about your service business—and I'll reply directly with practical notes or a straightforward project quote.
+            </p>
+            <div class="email-row">
+              <a href="mailto:benedicteze546@gmail.com?subject=Website%20Inquiry" class="btn btn-primary">
+                Email Me Directly
+              </a>
+              <button type="button" id="copyEmailBtn" class="btn btn-secondary">
+                Copy Email
+              </button>
+            </div>
+            <p class="form-note">Direct email: <strong>benedicteze546@gmail.com</strong></p>
+          </div>
+
+          <form id="contactForm">
+            <div>
+              <label for="name">Your Name</label>
+              <input id="name" type="text" placeholder="e.g. David Miller" required />
+            </div>
+            <div>
+              <label for="site">Business Name or Current Website (Optional)</label>
+              <input id="site" type="text" placeholder="e.g. Miller HVAC / millerhvac.com" />
+            </div>
+            <div>
+              <label for="details">What do you need help with?</label>
+              <textarea id="details" placeholder="Redesigning an old site, building a new 1-to-3 page site, or writing clearer copy..." required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">Open Pre-Filled Email</button>
+            <p class="form-note">This opens your email app with your message ready to send—no waiting on broken forms.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <p>© 2026 Benedict Eze — Remote Web Design & Copywriting</p>
+      <div class="footer-links">
+        <a href="mailto:benedicteze546@gmail.com">Email</a>
+        <a href="https://www.linkedin.com/in/benedict-eze-43ba38432" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const emailAddress = "benedicteze546@gmail.com";
+    const copyBtn = document.getElementById("copyEmailBtn");
+
+    copyBtn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(emailAddress);
+        copyBtn.textContent = "Email Copied!";
+      } catch {
+        copyBtn.textContent = emailAddress;
+      }
+      setTimeout(() => {
+        copyBtn.textContent = "Copy Email";
+      }, 2500);
+    });
+
+    document.getElementById("contactForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("name").value.trim();
+      const site = document.getElementById("site").value.trim();
+      const details = document.getElementById("details").value.trim();
+
+      const subject = encodeURIComponent(`Website Inquiry from ${name}`);
+      const body = encodeURIComponent(
+        `Hi Benedict,\n\nName: ${name}\nBusiness / Website: ${site || "N/A"}\n\nWhat I need help with:\n${details}\n`
+      );
+
+      window.location.href = `mailto:${emailAddress}?subject=${subject}&body=${body}`;
+    });
+  </script>
+</body>
+  </html>
+      
